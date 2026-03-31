@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#ffeef5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+/* reel container */
+
+.reel{
+width:360px;
+height:640px;
+background:white;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+position:relative;
+overflow:hidden;
+}
+
+/* pages */
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+box-sizing:border-box;
+gap:18px;
+}
+
+.hidden{
+display:none;
+}
+
+/* text */
+
+h1{
+font-family:'Pacifico';
+color:#ff6fa3;
+font-size:26px;
+margin:0;
+}
+
+p{
+font-size:15px;
+line-height:1.6;
+max-width:260px;
+color:#444;
+}
+
+/* countdown */
+
+.countdown{
+font-size:28px;
+font-weight:600;
+color:#ff6fa3;
+}
+
+/* button */
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#ff8fb8;
+color:white;
+font-size:15px;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+button:active{
+transform:scale(.95);
+}
+
+/* photo */
+
+.photo{
+width:230px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* envelope */
+
+.envelope{
+width:180px;
+height:120px;
+background:#ffb6d5;
+border-radius:10px;
+position:relative;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.flap{
+width:0;
+height:0;
+border-left:90px solid transparent;
+border-right:90px solid transparent;
+border-bottom:60px solid #ff9ac7;
+position:absolute;
+top:-60px;
+transition:.6s;
+}
+
+.letter{
+position:absolute;
+width:150px;
+height:90px;
+background:white;
+border-radius:8px;
+top:45px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:10px;
+font-size:12px;
+transition:.6s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-90px);
+}
+
+/* floating decorations */
+
+.decor{
+position:absolute;
+font-size:20px;
+animation:float 6s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+/* final photo */
+
+.photo-frame{
+background:white;
+padding:15px;
+border-radius:20px;
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.final-photo{
+width:230px;
+border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="reel">
+
+<div class="decor" style="top:40px;left:20px">🎀</div>
+<div class="decor" style="top:80px;right:20px">🎈</div>
+<div class="decor" style="bottom:100px;left:30px">💗</div>
+
+<!-- PAGE 1 -->
+
+<div class="page" id="page1">
+
+<h1>Something Cute Is Coming 🎀</h1>
+
+<p>
+A tiny birthday surprise is waiting for you ✨  
+Let's countdown to your special day
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button onclick="nextPage('page1','page2')">
+Open Surprise 🎁
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page hidden" id="page2">
+
+<h1>Happy Birthday Suar 🐷</h1>
+
+<img src="photo1.jpg" class="photo">
+
+<p>
+My favorite troublemaker and my favorite person. 🎀✨
+</p>
+
+<button onclick="nextPage('page2','page3')">
+Next 💌
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page hidden" id="page3">
+
+<h1>A Letter For You 💌</h1>
+
+<div class="envelope" onclick="openLetter(this)">
+
+<div class="flap"></div>
+
+<div class="letter">
+Another year older… still the same angry baby 🎂😂  
+Ladaku viman ✈️💗
+</div>
+
+</div>
+
+<button onclick="nextPage('page3','page4')">
+Final Surprise ✨
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page hidden" id="page4">
+
+<h1>Happy Birthday 🎂</h1>
+
+<div class="photo-frame">
+<img src="photo2.jpg" class="final-photo">
+</div>
+
+<p>
+My favorite person and my favorite chaos 🐷💗
+Happy Anniversay 🌸🐣
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* page switching */
+
+function nextPage(current,next){
+
+document.getElementById(current).classList.add("hidden");
+document.getElementById(next).classList.remove("hidden");
+
+}
+
+/* envelope animation */
+
+function openLetter(el){
+el.classList.toggle("open");
+}
+
+/* countdown timer */
+
+const birthday = new Date("Apr 1, 2026 00:00:00").getTime();
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime();
+const distance = birthday - now;
+
+if(distance <= 0){
+document.getElementById("countdown").innerHTML="🎉 It's Birthday Time!";
+clearInterval(timer);
+return;
+}
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+},1000);
+
+/* floating decorations */
+
+function createDecor(){
+
+const decor=document.createElement("div");
+decor.classList.add("decor");
+
+const items=["🎀","🎈","💗","✨"];
+
+decor.innerHTML=items[Math.floor(Math.random()*items.length)];
+
+decor.style.left=Math.random()*100+"%";
+decor.style.top=Math.random()*100+"%";
+
+document.querySelector(".reel").appendChild(decor);
+
+setTimeout(()=>{
+decor.remove();
+},6000);
+
+}
+
+setInterval(createDecor,2000);
+
+</script>
+
+</body>
+</html>
